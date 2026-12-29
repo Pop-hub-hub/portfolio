@@ -1,75 +1,75 @@
-<section class="projects">
-  <div class="projects-header">
-    <h2>My Projects</h2>
-    <div class="header-underline"></div>
-  </div>
-  
-  <!-- Filter Buttons -->
-  <div class="filter-buttons">
-    <button 
-      class="filter-btn" 
-      [class.active]="currentFilter === 'all'" 
-      (click)="setFilter('all')">All Projects</button>
-    <button 
-      class="filter-btn" 
-      [class.active]="currentFilter === 'mean'" 
-      (click)="setFilter('mean')">MEAN Stack</button>
-    <button 
-      class="filter-btn" 
-      [class.active]="currentFilter === 'frontend'" 
-      (click)="setFilter('frontend')">Frontend</button>
-  </div>
-  
-  <!-- Project Grid -->
-  <div class="project-grid">
-    <!-- All Projects -->
-     @for (project of filteredProjects; track project.id) {
-      <div class="project-card">
-        <div class="image-container">
-          @if (project.img) {
-            <img [src]="'/' + project.img" [alt]='project.title' class="project-image">
-          } @else {
-            <div class="placeholder-image">
-              <span>No Image</span>
-            </div>
-          }
-        </div>
-        
-        <div class="card-content">
-          <div class="card-header">
-            <div class="title-category-container">
-              <h3 class="project-title">{{ project.title }}</h3>
-              <span class="project-category">{{ project.category === 'mean' ? 'Full Stack' : 'Frontend' }}</span>
+<section class="section work-section" id="work" aria-labelledby="work-title">
+  <div class="shell">
+    <div class="section-heading">
+      <div><div class="eyebrow">01 / SELECTED WORK</div><h2 id="work-title">Systems built for<br>real businesses.</h2></div>
+      <p>Selected professional projects, from secure backend architecture to complete business workflows. These are summaries of my work, not private source code.</p>
+    </div>
+    <div class="featured-grid">
+      <article class="case-card featured-card">
+        <div class="case-visual erp-visual" aria-label="Conceptual illustration of ERP modules">
+          <div class="visual-label"><span class="tiny-dot"></span> SYSTEM MAP / ILLUSTRATION</div>
+          <div class="erp-map">
+            <div class="map-core"><span>ERP</span><small>BUSINESS LOGIC</small></div>
+            <div class="map-blocks">
+              <span>CRM</span><span>FINANCE</span><span>PROJECTS</span><span>HR</span><span>INVENTORY</span><span>MAINTENANCE</span>
             </div>
           </div>
-          
-          <p class="project-description">{{ project.description }}</p>
-          
-          <div class="tools-container" *ngIf="project.tools && project.tools.length > 0">
-            <h4>Technologies:</h4>
-            <div class="tool-icons">
-              @for (tool of project.tools.slice(0, 8); track tool) {
-                <span class="tool-icon" [title]="tool">
-                  <i [class]="getToolIconClass(tool)"></i>
-                </span>
-              }
-            </div>
-          </div>
+          <div class="visual-footer"><span>01 / ENTERPRISE</span><span>REST API · POSTGRESQL</span></div>
         </div>
-        
-        <div class="card-footer">
-          <a href="{{ project.github }}" target="_blank" class="btn btn-github">
-            <i class="fab fa-github"></i>
-            GitHub
-          </a> 
-          @if (project.live) {
-            <a href="{{ project.live }}" target="_blank" class="btn btn-live">
-              <i class="fas fa-external-link-alt"></i>
-              Live Demo
-            </a>
-          }
+        <div class="case-content">
+          <div class="case-kicker"><span class="badge">Professional project</span><span class="case-index">01</span></div>
+          <h3>Smart Energy ERP</h3>
+          <p>End-to-end ERP for an energy services business, integrating finance, HR, CRM, projects and maintenance into a single system.</p>
+          <ul class="case-points">
+            <li>Transaction-safe, double-entry accounting and invoice workflows</li>
+            <li>Role-based authorization, REST APIs and integrated business modules</li>
+          </ul>
+          <div class="tags"><span>Angular</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span></div>
         </div>
-      </div>
-    }
+      </article>
+      <article class="case-card">
+        <div class="case-visual factory-visual" aria-label="Conceptual illustration of a manufacturing workflow">
+          <div class="visual-label"><span class="tiny-dot"></span> WORKFLOW / ILLUSTRATION</div>
+          <div class="factory-map"><span><b>01</b> Plan</span><i>→</i><span><b>02</b> Track</span><i>→</i><span><b>03</b> Report</span></div>
+          <div class="chart-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="visual-footer"><span>02 / MANUFACTURING</span><span>WORKFLOWS · KPI</span></div>
+        </div>
+        <div class="case-content">
+          <div class="case-kicker"><span class="badge">Professional project</span><span class="case-index">02</span></div>
+          <h3>Factory Management System</h3>
+          <p>Internal manufacturing and inventory workflows with structured tracking of finished products and operational data.</p>
+          <div class="tags"><span>Angular</span><span>Node.js</span><span>PostgreSQL</span></div>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-visual store-visual" aria-label="Conceptual illustration of commerce architecture">
+          <div class="visual-label"><span class="tiny-dot"></span> ARCHITECTURE / ILLUSTRATION</div>
+          <div class="store-map"><div>Storefront<br><b>Angular</b></div><span>↔</span><div>API<br><b>.NET</b></div><span>↔</span><div>Data<br><b>SQL</b></div></div>
+          <div class="store-detail"><span>CATALOG</span><span>PRODUCTS</span><span>IMPORT</span></div>
+          <div class="visual-footer"><span>03 / COMMERCE</span><span>API · EF CORE · SQL</span></div>
+        </div>
+        <div class="case-content">
+          <div class="case-kicker"><span class="badge">Professional project</span><span class="case-index">03</span></div>
+          <h3>E-Commerce Platform</h3>
+          <p>Work on an existing .NET and Angular commerce platform, focusing on catalog features, data handling, and safe performance improvements.</p>
+          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>Angular</span><span>SQL Server</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="subheading"><h3>Public projects</h3><a class="text-link" href="https://github.com/Pop-hub-hub" target="_blank" rel="noopener noreferrer">More on GitHub ↗</a></div>
+    <div class="public-grid">
+      <article class="public-card">
+        <img src="readnest.png" alt="Readnest digital library interface" loading="lazy" width="390" height="210">
+        <div class="public-body"><span class="small-label">FULL STACK / MEAN</span><h4>Readnest Library</h4><p>Digital book platform with authentication, admin content management and invoices.</p><a class="text-link" href="https://github.com/Pop-hub-hub/library-meanStack" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+      </article>
+      <article class="public-card">
+        <img src="ecommerce.png" alt="MEAN stack e-commerce application" loading="lazy" width="390" height="210">
+        <div class="public-body"><span class="small-label">FULL STACK / MEAN</span><h4>Commerce Web App</h4><p>Responsive storefront with role-based access, orders, admin tools and multilingual UI.</p><a class="text-link" href="https://github.com/Pop-hub-hub/ecommerce-mean-stack" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+      </article>
+      <article class="public-card">
+        <img src="c.helel.png" alt="C.HELAL Swimming Academy website" loading="lazy" width="390" height="210">
+        <div class="public-body"><span class="small-label">FRONTEND / CLIENT SITE</span><h4>C.HELAL Academy</h4><p>Responsive website for a swimming academy with program and contact sections.</p><a class="text-link" href="https://pop-hub-hub.github.io/c.helal/" target="_blank" rel="noopener noreferrer">Live site ↗</a></div>
+      </article>
+    </div>
   </div>
 </section>
